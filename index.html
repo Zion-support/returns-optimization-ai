@@ -1,1 +1,37 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Returns Optimization AI</title><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{font-family:system-ui;background:#0d1117;color:#e6edf3;max-width:720px;margin:auto;padding:2rem}h1{color:#58a6ff}a{color:#58a6ff}input{padding:.5rem;width:110px}button{background:#1f6feb;color:#fff;border:0;padding:.6rem 1rem;border-radius:8px}#out{margin-top:1rem;background:#161b22;padding:1rem;border-radius:8px;white-space:pre-wrap}</style></head><body><h1>↩️ Returns Optimization AI</h1><p>Model the impact of reducing returns.</p><label>Monthly orders: <input id="o" type="number" value="2000"></label> <label>Return rate (%): <input id="r" type="number" value="8"></label> <label>Avg return cost ($): <input id="c" type="number" value="35"></label> <button onclick="go()">Analyze</button><div id="out"></div><script>function go(){const o=+document.getElementById('o').value,r=+document.getElementById('r').value/100,c=+document.getElementById('c').value;const cur=o*r*c,imp=o*r*0.35*c;document.getElementById('out').textContent=`Current return cost: $${Math.round(cur).toLocaleString()}/mo\nWith AI root-cause fixes (35% reduction): save $${Math.round(imp).toLocaleString()}/mo\nTop suspected causes: DOA parts, compatibility mismatches, handling damage\n\nFull returns analytics: commercial@ziontechgroup.com`}</script><p><a href="https://ziontechgroup.com/apps/">← Zion App Network</a> · <a href="https://github.com/Zion-support/returns-optimization-ai">GitHub</a> · <a href="https://ziontechgroup.com/zion-ai-rma-tracker/">RMA Tracker</a></p></body></html>
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cost of returns | Zion Tech Group</title>
+<meta name="description" content="Compare two return rates at the same order volume. Use the average cost of receiving, inspecting and handling one return.">
+<link rel="canonical" href="https://ziontechgroup.com/returns-optimization-ai/">
+<link rel="alternate" hreflang="en" href="https://ziontechgroup.com/returns-optimization-ai/">
+<link rel="alternate" hreflang="pt-BR" href="https://ziontechgroup.com/returns-optimization-ai/pt/">
+<link rel="alternate" hreflang="es" href="https://ziontechgroup.com/returns-optimization-ai/es/">
+<link rel="alternate" hreflang="fr" href="https://ziontechgroup.com/returns-optimization-ai/fr/">
+<link rel="alternate" hreflang="de" href="https://ziontechgroup.com/returns-optimization-ai/de/">
+<link rel="alternate" hreflang="x-default" href="https://ziontechgroup.com/returns-optimization-ai/">
+<link rel="stylesheet" href="/zion-app-network/assets/network-guides.css">
+<link rel="stylesheet" href="/returns-optimization-ai/compare.css">
+<script src="/returns-optimization-ai/compare.js" defer></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap top"><a class="brand" href="/en/">Zion Tech Group</a><nav>
+<a href="/zion-app-network/projects-en.html#p-returns-optimization-ai">Network directory</a>
+<a href="/en/discovery/#dq">Free Discovery</a></nav></div>
+<nav class="wrap languages" aria-label="Language"><a href="/returns-optimization-ai/" lang="en" hreflang="en" aria-current="page">English</a><a href="/returns-optimization-ai/pt/" lang="pt-BR" hreflang="pt-BR">Português</a><a href="/returns-optimization-ai/es/" lang="es" hreflang="es">Español</a><a href="/returns-optimization-ai/fr/" lang="fr" hreflang="fr">Français</a><a href="/returns-optimization-ai/de/" lang="de" hreflang="de">Deutsch</a></nav></header>
+<main class="wrap" id="main"><p class="eyebrow">Scenario calculators</p><h1>Cost of returns</h1><p class="lead">Compare two return rates at the same order volume. Use the average cost of receiving, inspecting and handling one return.</p>
+<details id="task-example" open><summary>Worked example</summary><p>Of 2,000 orders, 8% means 160 returns. A relative reduction of 25% brings the rate to 6%. At USD 35 each, 40 fewer returns cost USD 1,400 less per month.</p></details>
+<div class="review"><form hidden autocomplete="off" novalidate><h2>Monthly inputs</h2>
+<div class="fields"><label>Orders per month<input type="number" min="0" max="1000000" step="1" inputmode="numeric" value="2000" required><small>0 – 1000000</small></label>
+<label>Return rate (%)<input type="number" min="0" max="100" step="0.01" inputmode="decimal" value="8" required><small>0 – 100</small></label>
+<label>Cost per return (USD)<input type="number" min="0" max="100000" step="0.01" inputmode="decimal" value="35" required><small>0 – 100000</small></label>
+<label>Relative reduction to test (%)<input type="number" min="0" max="100" step="0.01" inputmode="decimal" value="25" required><small>0 – 100</small></label>
+</div>
+<div class="controls"><button type="submit">Calculate</button><button type="reset">Reset example</button></div>
+<p role="alert" hidden>Check the highlighted values. Use numbers within the indicated ranges.</p><p>Your values stay in this tab. These examples use fictional inputs.</p></form>
+<section hidden id="results" tabindex="-1"><h2>Monthly comparison</h2>
+<table><thead><tr><th scope="col">Result</th><th scope="col">Returns</th><th scope="col">Cost (USD)</th></tr></thead>
+<tbody><tr><th scope="row">Current</th><td></td><td></td></tr><tr><th scope="row">Scenario</th><td></td><td></td></tr><tr><th scope="row">Difference</th><td></td><td></td></tr></tbody></table>
+<p>Difference · 12 equal months<br><strong id="year"></strong></p><p>Fractional returns represent averages. Check the recorded reasons before choosing a remedy.</p><p>Change the percentage to test your own assumption. Implementation costs are excluded.</p>
+<button type="button" id="print">Print comparison</button></section></div>
+<nav class="more"><a href="/zion-app-network/lab/en/ai-inventory-forecaster.html">AI Inventory Forecaster</a><a href="/zion-app-network/collections-en.html#batch35-sept25">Online stores, orders and returns</a><a href="/zion-app-network/collections-en.html#wave2-sept23">Customer relationships and service</a>
+<a href="https://github.com/Zion-support/returns-optimization-ai">View source</a></nav></main></body></html>
